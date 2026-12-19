@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0b0b">
+<title>B Bharath — Full-stack developer</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="cinema.css">
+<header id="home">
+<picture class="portrait"><source media="(min-width: 1700px), (min-width: 850px) and (min-resolution: 1.6dppx)" srcset="mainface-1620.jpg"><img fetchpriority="high" src="mainface-1086.jpg" alt="B Bharath in a black T-shirt against a red sun"></picture>
+<nav><a class="logo" href="#home" aria-label="B Bharath home">B<span>B</span></a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a class="resume-link" href="#resume">Résumé</a></nav>
+<div class="lead">
+<div class="tag">Full-stack developer</div>
+<h1>B BHARATH</h1>
+<p>I build web apps with the MERN stack and explore how people interact with software through Python chatbots and games.</p>
+<div class="actions"><a class="hot" href="#projects">View projects</a><button onclick="play()"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1L15 8L3 15Z"/></svg>Play intro</button></div>
+
+</div>
+<div class="base"><a href="https://github.com/Bharath-hub-16">GitHub</a><a href="https://linkedin.com/in/bharath-banakar-b587813aa">LinkedIn</a><span>Ballari, India</span></div>
+</header>
+<main>
+<section id="projects"><div class="tag">Projects</div><div class="work-head"><h2>Selected <em>work</em></h2><span class="track" aria-hidden="true"></span></div>
+<div class="gallery" id="reel" role="group" aria-label="Project previews"><button class="poster theme0" aria-haspopup="dialog"><span class="cover"></span><span class="caption"><small>MERN stack</small><strong>Airbnb-inspired platform</strong><span class="invite">Explore a stay</span></span></button><button class="poster theme1" aria-haspopup="dialog"><span class="cover"></span><span class="caption"><small>Python</small><strong>Python chatbot</strong><span class="invite">Try the chatbot</span></span></button><button class="poster theme2" aria-haspopup="dialog"><span class="cover"></span><span class="caption"><small>JavaScript</small><strong>Simon Says</strong><span class="invite">Play the game</span></span></button></div>
+<div class="reel-controls">
+ <output aria-live="polite" aria-atomic="true">01 / 03</output>
+ <span class="film-track" aria-hidden="true"></span>
+ <button aria-label="Previous project" aria-controls="reel" disabled><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+ <button aria-label="Next project" aria-controls="reel"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+</div></section>
+<section id="about">
+<div class="horizon">
+<img src="ballari.png" loading="lazy" alt="Illustration of a hilltop fort overlooking Ballari at sunset">
+<div class="bio"><div class="tag">About me</div><h2>Beyond<br>the <em>code</em></h2>
+<p>I’m Bharath, a computer science and engineering graduate from Ballari, Karnataka. I’m interested in generative AI and data-driven applications. I’ve solved more than 50 data structures and algorithms problems on LeetCode.</p></div></div>
+<div class="credentials">
+<div class="record"><h3>Education</h3><p>B.E. in Computer Science and Engineering<br>Rao Bahadur Y. Mahabaleswarappa Engineering College, Ballari<br>2022–2026 · CGPA 8.31</p></div>
+<div class="record"><h3>Technical skills</h3><p>Python, JavaScript, C++, SQL, MongoDB, Mongoose, Express.js, React, Node.js, HTML5, CSS3, REST APIs, GitHub, GitHub Actions, Docker, object-oriented programming and algorithms.</p></div>
+<div class="record"><h3>Training &amp; certifications</h3><p>MERN Stack Training and Certification<br>Ramaiah Academy · February – July 2026</p><p>Data Structures and Algorithms · Apna College</p></div>
+</div></section><section id="contact"><div class="tag">Contact</div><h2>Let’s talk</h2><div class="address"><a class="mail" href="mailto:bbharath.cse.rymec@gmail.com">bbharath.cse.rymec@gmail.com</a><button type="button" id="copy" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><span id="copied" role="status"></span></div>
+<div class="base"><a href="https://github.com/Bharath-hub-16">GitHub</a><a href="https://linkedin.com/in/bharath-banakar-b587813aa">LinkedIn</a><a href="#home">Back to top</a></div></section></main>
+<dialog aria-label="Cinematic intro"><canvas></canvas><button id="skip">Skip intro</button><div id="progress"></div></dialog>
+<div id="resume" hidden>
+<div class="resume-bar"><a id="return-home" href="#home">Back to portfolio</a><strong>Résumé</strong></div>
+<iframe src="./resume.html" title="B Bharath résumé"></iframe>
+</div>
+<audio id="score" src="./soundtrack.mp3" preload="auto"></audio>
+<dialog id="showcase"><div class="close-row"><button id="close-project">Close</button></div><article hidden class="project theme0"><div class="story"><small>March – June 2026</small><h3 id=title0>Airbnb-inspired platform</h3><p>I built a full-stack app where people can manage property listings and reviews, upload photos and see locations on a map.</p><details><summary>How I built it</summary><p>I organized the MERN app around MVC, built REST endpoints with Express and Mongoose, and used Passport.js and Express sessions for sign-in. Cloudinary stores the images and Mapbox displays the properties.</p></details></div><div class="demo"><div class="demo-title">Sample stay</div>
+<h4>Hillside cabin</h4><p>₹3,200 per night · Up to 4 guests</p>
+<div class="counter"><span>Nights</span><button id="less" aria-label="Remove a night">−</button><output id="nights">2</output><button id="more" aria-label="Add a night">+</button></div>
+<div class="total">Estimated total <output id="total">₹6,400</output></div>
+<small>Illustrative prices · No booking is made</small></div></article><article hidden class="project theme1"><div class="story"><small>February 2026</small><h3 id=title1>Python chatbot</h3><p>I wrote a rule-based chatbot that greets people based on the time of day and responds to keywords as the conversation unfolds.</p><details><summary>How I built it</summary><p>Python dictionaries map keywords to responses. Functions and conditionals select each reply, while a loop keeps the conversation going.</p></details></div><div class="demo"><div class="demo-title">Chatbot preview</div>
+<div id="messages" role="log" aria-label="Chat history"></div>
+<div class="prompts"><button>Skills</button><button>Projects</button><button>Contact</button></div>
+<form id="ask"><input required maxlength="160" autocomplete="off" aria-label="Message" placeholder="Ask about Bharath"><button>Send</button></form></div></article><article hidden class="project theme2"><div class="story"><small>September – October 2025</small><h3 id=title2>Simon Says</h3><p>I built a browser memory game that challenges players to repeat a growing sequence of lights and sounds.</p><details><summary>How I built it</summary><p>JavaScript generates the sequence, checks each move and tracks the score. HTML and CSS handle the board and animations, with sound effects for feedback.</p></details></div><div class="demo"><div class="demo-title">Memory challenge</div>
+<div class="play-info" role="status" id="status">Watch the lights, then repeat the sequence.</div>
+<div id="board"><button disabled>1</button><button disabled>2</button><button disabled>3</button><button disabled>4</button></div>
+<div class="scoreboard"><button id="begin">Start game</button><span id="points">Score 0</span></div></div></article></dialog>
+<script src="gallery.js"></script><script src="film.js"></script><script src="cinema.js"></script></html>
