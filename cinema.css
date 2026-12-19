@@ -163,5 +163,3 @@ main em{font:italic 400 1.13em/.9 Georgia,serif;letter-spacing:-.078em;text-tran
 #contact h2.formed{cursor:pointer}
 @media(max-width:860px){#contact h2{margin-bottom:16px}}
 
-#sound-tip{position:absolute;left:max(4vw,env(safe-area-inset-left));bottom:calc(max(22px,env(safe-area-inset-bottom)) + 5px);pointer-events:none;color:#fff5e5;font:600 .84rem/1.4 var(--sans);background:#090706bc;border-radius:5px;padding:9px 12px}
-#sound-tip:before{content:'\266B';color:#ff8b63;margin-right:7px}
