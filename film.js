@@ -269,29 +269,38 @@ dlg.onpointerup=e=>{if(e.target===cv)unlockMusic()};
 dlg.onclick=e=>{if(e.target===cv)unlockMusic()};
 dlg.onkeydown=e=>{if(!e.repeat&&e.key.toLowerCase()==='m')unlockMusic()};
 addEventListener('pagehide',stopFilm);
-async function play(){
- if(location.hash==='#resume')return;
+let framesReady=false;
+async function prepareEntry(){
  const id=++session;
-
- hiddenAt=null;
- $('#progress').style.width='0%';
- cancelAnimationFrame(run);
- playing=false;
- window.scrollTo({top:0,behavior:'instant'});
- if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});
  showGate('Loading intro…');
- try{await Promise.all(images.map(loadFrame))}
- catch{
-  if(session===id&&dlg.open)showGate('The intro could not load. Check your connection.','Try again');
+ try{
+  if(!framesReady)await Promise.all(images.map(loadFrame));
+  framesReady=true;
+ }catch{
+  if(id===session&&dlg.open)showGate('The intro could not load. Check your connection.','Try again');
   return;
  }
- if(session!==id||!dlg.open)return;
+ if(id!==session||!dlg.open)return;
+ showGate('18-second intro with music','Enter Bharathverse');
+ launch.focus?.({preventScroll:true});
+}
+function play(){
+ if(location.hash==='#resume')return;
+ if(!framesReady)return prepareEntry();
+ ++session;
+ cancelAnimationFrame(run);
  hiddenAt=null;
- size();gate.hidden=true;playing=true;
+ $('#progress').style.width='0%';
+ if(!dlg.open)dlg.showModal();
+ dlg.style.opacity=1;
+ gate.hidden=true;
+ playing=true;
  start=performance.now();
- // Call both audio APIs in the tap handler before rendering or awaiting anything.
+ // Start sound synchronously in the user's click, before any loading or drawing.
+ playTrack();
+ window.scrollTo({top:0,behavior:'instant'});
+ size();
  loop(start);
- if(playing)playTrack();
 }
 launch.onclick=()=>play();
 $('#skip').onclick=stopFilm;addEventListener('keydown',e=>{if(!document.querySelector('#showcase[open]')&&!e.target?.isContentEditable&&!['INPUT','TEXTAREA'].includes(e.target?.tagName)&&location.hash!=='#resume'&&e.key.toLowerCase()==='r'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat)play()});
@@ -326,7 +335,7 @@ function enterPortfolio(){
  if(location.hash==='#resume'||dlg.dataset?.skipped)return;
  if(dlg.dataset)dlg.dataset.started='1';
  returnSection=['#projects','#contact','#about'].includes(location.hash)?location.hash:'';
- play();
+ prepareEntry();
 }
 addEventListener('pageshow',event=>{
  if(event.persisted&&!dlg.open&&!document.querySelector('#showcase[open]'))enterPortfolio();

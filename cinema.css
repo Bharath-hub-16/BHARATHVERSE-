@@ -163,3 +163,9 @@ main em{font:italic 400 1.13em/.9 Georgia,serif;letter-spacing:-.078em;text-tran
 #contact h2.formed{cursor:pointer}
 @media(max-width:860px){#contact h2{margin-bottom:16px}}
 
+
+#start-film{min-height:54px;max-width:90vw;padding:16px 26px;border-radius:6px;letter-spacing:.045em;font:700 clamp(.91rem,3.6vw,1rem) var(--sans);box-shadow:0 0 36px #ff3f283b,inset 0 1px #ff957d}
+#start-film:before{content:'';border-left:12px solid currentColor;border-block:8px solid transparent}
+#start-film:focus:not(:focus-visible){outline:none}
+#film-gate strong{white-space:nowrap;letter-spacing:.055em;font-size:min(11vw,96px,18svh)}
+@media(max-height:450px){#film-gate:not([hidden]){gap:12px;padding:8px 4vw 56px}}
