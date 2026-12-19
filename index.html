@@ -2,6 +2,22 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0b0b">
 <title>B Bharath — Full-stack developer</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="cinema.css">
+<dialog aria-label="Cinematic intro"><canvas></canvas><div id="film-gate"><strong>B BHARATH</strong><span role="status" id="film-status">Loading intro...</span><button class="hot" id="start-film" hidden>Play intro</button><button id="quiet-film" hidden>Watch without sound</button></div><button id="skip">Skip intro</button><div id="progress"></div></dialog>
+<script>
+(()=>{
+ const intro=document.querySelector('dialog');
+ if(location.hash==='#resume'||!intro.showModal)return;
+ intro.showModal();
+ const skip=document.getElementById('skip');
+ skip.onclick=()=>{intro.dataset.skipped='1';intro.close()};
+ setTimeout(()=>{
+  if(!intro.open||intro.dataset.started)return;
+  document.getElementById('film-status').textContent='The intro script did not load.';
+  const retry=document.getElementById('start-film');
+  retry.textContent='Reload';retry.hidden=false;retry.onclick=()=>location.reload();
+ },10000);
+})();
+</script>
 <header id="home">
 <picture class="portrait"><source media="(min-width: 1700px), (min-width: 850px) and (min-resolution: 1.6dppx)" srcset="mainface-1620.jpg"><img fetchpriority="high" src="mainface-1086.jpg" alt="B Bharath in a black T-shirt against a red sun"></picture>
 <nav><a class="logo" href="#home" aria-label="B Bharath home">B<span>B</span></a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a class="resume-link" href="#resume">Résumé</a></nav>
@@ -32,9 +48,9 @@
 <div class="record"><h3>Education</h3><p>B.E. in Computer Science and Engineering<br>Rao Bahadur Y. Mahabaleswarappa Engineering College, Ballari<br>2022–2026 · CGPA 8.31</p></div>
 <div class="record"><h3>Technical skills</h3><p>Python, JavaScript, C++, SQL, MongoDB, Mongoose, Express.js, React, Node.js, HTML5, CSS3, REST APIs, GitHub, GitHub Actions, Docker, object-oriented programming and algorithms.</p></div>
 <div class="record"><h3>Training &amp; certifications</h3><p>MERN Stack Training and Certification<br>Ramaiah Academy · February – July 2026</p><p>Data Structures and Algorithms · Apna College</p></div>
-</div></section><section id="contact"><div class="tag">Contact</div><h2>Let’s talk</h2><div class="address"><a class="mail" href="mailto:bbharath.cse.rymec@gmail.com">bbharath.cse.rymec@gmail.com</a><button type="button" id="copy" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><span id="copied" role="status"></span></div>
+</div></section><section id="contact"><div class="tag">Contact</div><h2>Let’s talk</h2><button id="ignite" hidden>Replay sparks</button><div class="address"><a class="mail" href="mailto:bbharath.cse.rymec@gmail.com">bbharath.cse.rymec@gmail.com</a><button type="button" id="copy" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg></button><span id="copied" role="status"></span></div>
 <div class="base"><a href="https://github.com/Bharath-hub-16">GitHub</a><a href="https://linkedin.com/in/bharath-banakar-b587813aa">LinkedIn</a><a href="#home">Back to top</a></div></section></main>
-<dialog aria-label="Cinematic intro"><canvas></canvas><div id="film-gate" hidden><strong>B BHARATH</strong><span role="status" id="film-status"></span><button class="hot" id="start-film" hidden>Play intro</button></div><button id="skip">Skip intro</button><div id="progress"></div></dialog>
+
 <div id="resume" hidden>
 <div class="resume-bar"><a id="return-home" href="#home">Back to portfolio</a><strong>Résumé</strong></div>
 <iframe src="./resume.html" title="B Bharath résumé"></iframe>
@@ -51,4 +67,4 @@
 <div class="play-info" role="status" id="status">Watch the lights, then repeat the sequence.</div>
 <div id="board"><button disabled>1</button><button disabled>2</button><button disabled>3</button><button disabled>4</button></div>
 <div class="scoreboard"><button id="begin">Start game</button><span id="points">Score 0</span></div></div></article></dialog>
-<script src="gallery.js"></script><script src="film.js"></script><script src="cinema.js"></script></html>
+<script src="film.js?v=audio4"></script><script src="gallery.js"></script><script src="cinema.js"></script></html>
