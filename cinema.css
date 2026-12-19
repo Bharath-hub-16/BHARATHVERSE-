@@ -155,3 +155,10 @@ main em{font:italic 400 1.13em/.9 Georgia,serif;letter-spacing:-.078em;text-tran
  #showcase[open]{animation:sheet-in .42s cubic-bezier(.16,.85,.25,1)}
  @keyframes sheet-in{from{transform:translateY(55%);opacity:.3}}
 }
+#film-gate:not([hidden]){position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:24px;text-align:center;padding:6vw;background:radial-gradient(ellipse at 50% 45%,#60160f,#100403 67%);color:var(--cream)}
+#film-gate strong{font:900 min(12vw,96px)/1 Impact,Arial,sans-serif;letter-spacing:.04em}
+#film-status{font:600 .9rem var(--sans);letter-spacing:.04em}
+#ignite:not([hidden]){position:relative;margin:0 auto 24px;min-height:44px;padding:8px 18px;border-radius:26px;border-color:#fc885755;background:#35140f;color:#ffba92;font-size:.84rem}
+#ignite:before{content:'\2726';color:#ff7846}
+#contact h2.formed{cursor:pointer}
+@media(max-width:860px){#contact h2{margin-bottom:16px}}
