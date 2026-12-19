@@ -188,6 +188,9 @@ function renderFilm(now){
 }
 const score=$('#score'),audioOffset=1;
 score.volume=.46;
+const soundTip=$('#sound-tip');
+if(window.matchMedia?.('(hover:hover)').matches)soundTip.textContent='Click for sound';
+score.addEventListener('playing',()=>{soundTip.hidden=true});
 let ctx,decoded,voices=[],mix,attempt=0;
 const Context=window.AudioContext||window.webkitAudioContext;
 if(Context && location.protocol!=='file:'){
@@ -197,6 +200,7 @@ if(Context && location.protocol!=='file:'){
  }catch{ctx=null}
 }
 function silence(){
+ soundTip.hidden=true;
  attempt++;
  score.pause();
  for(const voice of voices){try{voice.stop()}catch{}voice.disconnect()}
@@ -207,6 +211,9 @@ function playTrack(){
  if(!dlg.open||!playing||hiddenAt!==null)return;
  silence();
  const token=attempt;
+ const blocked=error=>{
+  if(token===attempt&&playing&&dlg.open&&!voices.length&&error?.name==='NotAllowedError')soundTip.hidden=false;
+ };
  const fallback=()=>{
   if(!dlg.open||token!==attempt)return;
   try{
@@ -214,14 +221,14 @@ function playTrack(){
    const elapsed=Math.max(0,(performance.now()-start)/1000);
    const span=score.duration-audioOffset;
    score.currentTime=audioOffset+(elapsed>.15&&span>0?elapsed%span:0);
-   score.play()?.catch(()=>{});
-  }catch{ /* Web Audio may still be available. */ }
+   score.play()?.catch(blocked);
+  }catch(error){blocked(error)}
  };
  if(!ctx||!decoded)return fallback();
- if(ctx.state!=='running')ctx.resume().catch(()=>{});
+ const resumed=ctx.state==='running'?Promise.resolve():ctx.resume().catch(blocked);
  // Native playback covers loading and browsers which restrict the audio context.
  fallback();
- decoded.then(buffer=>{
+ Promise.all([decoded,resumed]).then(([buffer])=>{
   if(!buffer||!dlg.open||token!==attempt||ctx.state!=='running')return;
   const elapsed=Math.max(0,(performance.now()-start)/1000);
   const span=Math.min(10.8,buffer.duration-audioOffset-.08);
@@ -245,6 +252,7 @@ function playTrack(){
    src.start(pos,audioOffset+offset,span-offset);
    voices.push(src);
   }
+  soundTip.hidden=true;
   score.pause();
  });
 }
@@ -257,7 +265,17 @@ function stopFilm(){
 score.addEventListener('ended',()=>{if(playing&&dlg.open&&!voices.length)playTrack()});
 dlg.oncancel=event=>{event.preventDefault();stopFilm()};
 dlg.onclose=()=>{if(!dlg.open)silence()};
-dlg.onclick=e=>{if(playing&&e.target===cv&&score.paused&&!voices.length)playTrack()};
+function unlockMusic(){
+ if(!dlg.open||hiddenAt!==null)return;
+ if(!playing){
+  if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});
+  return;
+ }
+ if(!voices.length&&score.paused)playTrack();
+}
+dlg.onpointerup=e=>{if(e.target===cv)unlockMusic()};
+dlg.onclick=e=>{if(e.target===cv)unlockMusic()};
+dlg.onkeydown=e=>{if(!e.repeat&&e.key.toLowerCase()==='m')unlockMusic()};
 addEventListener('pagehide',stopFilm);
 async function play(){
  if(location.hash==='#resume')return;
