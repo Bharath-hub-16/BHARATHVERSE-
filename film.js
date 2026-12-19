@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),dlg=$('dialog'),cv=$('canvas'),c=cv.getContext('2d'),title=$('h1'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const $=s=>document.querySelector(s),dlg=$('dialog'),cv=$('canvas'),c=cv.getContext('2d'),title=$('h1');
 const filmFiles=['comic.png','walk.png','typing.png','turn.png'];
 const images=filmFiles.map(()=>new Image());
 const gate=$('#film-gate'),statusText=$('#film-status'),launch=$('#start-film');
@@ -18,10 +18,8 @@ function loadFrame(img,index){
   if(img.decode)img.decode().then(img.onload,()=>{if(img.complete&&img.naturalWidth)img.onload()});
  });
 }
-const quiet=$('#quiet-film');
-let waitingForSound=false,mutedIntro=false;
 function showGate(message,label){
- quiet.hidden=true;
+
  if(!dlg.open)dlg.showModal();
  dlg.style.opacity=1;gate.hidden=false;
  statusText.textContent=message;
@@ -205,31 +203,19 @@ function silence(){
  voices=[];
  if(mix){mix.disconnect();mix=null}
 }
-function soundPrompt(token,error){
- if(token!==attempt||!playing||!dlg.open||voices.length||hiddenAt!==null)return;
- cancelAnimationFrame(run);
- playing=false;waitingForSound=true;
- silence();
- const denied=error?.name==='NotAllowedError';
- showGate(denied?'Tap to start the film with music.':'Music could not start.','Play with sound');
- quiet.hidden=false;
- launch.focus?.({preventScroll:true});
-}
 function playTrack(){
- if(!dlg.open||mutedIntro)return;
+ if(!dlg.open||!playing||hiddenAt!==null)return;
  silence();
  const token=attempt;
  const fallback=()=>{
   if(!dlg.open||token!==attempt)return;
   try{
-   score.currentTime=audioOffset;
-   score.play()?.catch(error=>{
-    if(token!==attempt||voices.length)return;
-    if(ctx?.state==='running'&&decoded){
-     decoded.then(buffer=>{if(!buffer||!voices.length)soundPrompt(token,error)});
-    }else soundPrompt(token,error);
-   });
-  }catch(error){soundPrompt(token,error)}
+   // Keep the film running even when the browser requires a tap for sound.
+   const elapsed=Math.max(0,(performance.now()-start)/1000);
+   const span=score.duration-audioOffset;
+   score.currentTime=audioOffset+(elapsed>.15&&span>0?elapsed%span:0);
+   score.play()?.catch(()=>{});
+  }catch{ /* Web Audio may still be available. */ }
  };
  if(!ctx||!decoded)return fallback();
  if(ctx.state!=='running')ctx.resume().catch(()=>{});
@@ -263,7 +249,7 @@ function playTrack(){
  });
 }
 function stopFilm(){
- session++;playing=false;hiddenAt=null;waitingForSound=false;mutedIntro=false;
+ session++;playing=false;hiddenAt=null;
  cancelAnimationFrame(run);silence();
  if(dlg.open)dlg.close();
  fadeToSection();
@@ -276,7 +262,7 @@ addEventListener('pagehide',stopFilm);
 async function play(){
  if(location.hash==='#resume')return;
  const id=++session;
- mutedIntro=false;waitingForSound=false;
+
  hiddenAt=null;
  $('#progress').style.width='0%';
  cancelAnimationFrame(run);
@@ -290,19 +276,14 @@ async function play(){
   return;
  }
  if(session!==id||!dlg.open)return;
- beginFilm(false);
-}
-function beginFilm(quietMode){
- if(!dlg.open)return;
- waitingForSound=false;mutedIntro=quietMode;hiddenAt=null;
+ hiddenAt=null;
  size();gate.hidden=true;playing=true;
  start=performance.now();
  // Call both audio APIs in the tap handler before rendering or awaiting anything.
- if(!quietMode)playTrack();
- if(playing)loop(start);
+ loop(start);
+ if(playing)playTrack();
 }
-quiet.onclick=()=>beginFilm(true);
-launch.onclick=()=>waitingForSound?beginFilm(false):play();
+launch.onclick=()=>play();
 $('#skip').onclick=stopFilm;addEventListener('keydown',e=>{if(!document.querySelector('#showcase[open]')&&!e.target?.isContentEditable&&!['INPUT','TEXTAREA'].includes(e.target?.tagName)&&location.hash!=='#resume'&&e.key.toLowerCase()==='r'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat)play()});
 const resumeView=$('#resume'), home=$('#home'), content=$('main'), backLink=$('#return-home');
 function renderRoute(){
@@ -335,8 +316,7 @@ function enterPortfolio(){
  if(location.hash==='#resume'||dlg.dataset?.skipped)return;
  if(dlg.dataset)dlg.dataset.started='1';
  returnSection=['#projects','#contact','#about'].includes(location.hash)?location.hash:'';
- if(reduced.matches)showGate('Cinematic intro · 18 seconds','Play intro');
- else play();
+ play();
 }
 addEventListener('pageshow',event=>{
  if(event.persisted&&!dlg.open&&!document.querySelector('#showcase[open]'))enterPortfolio();
